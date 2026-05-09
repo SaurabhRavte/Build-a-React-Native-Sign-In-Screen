@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -10,6 +11,8 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+// Import Expo Vector Icons
+import { AntDesign, FontAwesome } from "@expo/vector-icons";
 
 const HomeScreen = () => {
   return (
@@ -19,15 +22,16 @@ const HomeScreen = () => {
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={styles.scrollContent}>
-          {/*  App Logo Section (Built with Views) */}
+          {/* App Logo Section */}
           <View style={styles.logoSection}>
-            <View style={styles.logoPlusContainer}>
-              <View style={styles.logoBarVertical} />
-              <View style={styles.logoBarHorizontal} />
-            </View>
+            <Image
+              source={require("../../assets/images/logo.jpg")}
+              style={styles.logoImage}
+              resizeMode="contain"
+            />
           </View>
 
-          {/*  Heading and Subheading */}
+          {/* Heading and Subheading */}
           <View style={styles.headerSection}>
             <Text style={styles.title}>Sign In</Text>
             <Text style={styles.subtitle}>
@@ -35,7 +39,7 @@ const HomeScreen = () => {
             </Text>
           </View>
 
-          {/*  Input Fields */}
+          {/* Input Fields */}
           <View style={styles.formSection}>
             <View style={styles.inputContainer}>
               <Text style={styles.label}>Email Address</Text>
@@ -64,22 +68,22 @@ const HomeScreen = () => {
             <Text style={styles.signInButtonText}>Sign In →</Text>
           </Pressable>
 
-          {/*  Social Login Icons (Text-based) */}
+          {/* Social Login Icons with Expo Vector Icons */}
           <View style={styles.socialSection}>
-            <View style={styles.socialCircle}>
-              <Text style={styles.fbIcon}>f</Text>
-            </View>
-            <View style={styles.socialCircle}>
-              <Text style={styles.googleIcon}>G</Text>
-            </View>
-            <View style={styles.socialCircle}>
-              <View style={styles.instaOuter}>
-                <View style={styles.instaInner} />
-              </View>
-            </View>
+            <Pressable style={styles.socialCircle}>
+              <FontAwesome name="facebook" size={24} color="black" />
+            </Pressable>
+
+            <Pressable style={styles.socialCircle}>
+              <AntDesign name="google" size={24} color="black" />
+            </Pressable>
+
+            <Pressable style={styles.socialCircle}>
+              <FontAwesome name="instagram" size={24} color="black" />
+            </Pressable>
           </View>
 
-          {/*  Sign up and Forgot Password */}
+          {/* Sign up and Forgot Password */}
           <View style={styles.footerSection}>
             <Text style={styles.footerText}>
               Don't have an account?{" "}
@@ -106,32 +110,15 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: 24,
     paddingVertical: 40,
-    // This ensures everything stays centered if the screen is tall
     justifyContent: "center",
   },
   logoSection: {
     alignItems: "center",
-    marginBottom: 20,
+    marginBottom: 30,
   },
-  logoPlusContainer: {
-    width: 50,
-    height: 50,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  logoBarVertical: {
-    width: 12,
-    height: 40,
-    backgroundColor: "#000",
-    borderRadius: 6,
-    position: "absolute",
-  },
-  logoBarHorizontal: {
-    width: 40,
-    height: 12,
-    backgroundColor: "#000",
-    borderRadius: 6,
-    position: "absolute",
+  logoImage: {
+    width: 60,
+    height: 60,
   },
   headerSection: {
     alignItems: "center",
@@ -178,7 +165,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: 10,
-    // Simple Shadow
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
@@ -204,32 +190,7 @@ const styles = StyleSheet.create({
     borderColor: "#E0E0E0",
     justifyContent: "center",
     alignItems: "center",
-  },
-  fbIcon: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#000",
-  },
-  googleIcon: {
-    fontSize: 22,
-    fontWeight: "800",
-    color: "#000",
-  },
-  instaOuter: {
-    width: 24,
-    height: 24,
-    borderWidth: 2.5,
-    borderColor: "#000",
-    borderRadius: 8,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  instaInner: {
-    width: 8,
-    height: 8,
-    borderWidth: 2,
-    borderColor: "#000",
-    borderRadius: 4,
+    backgroundColor: "#FFF",
   },
   footerSection: {
     marginTop: 40,
