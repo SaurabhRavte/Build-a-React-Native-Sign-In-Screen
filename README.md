@@ -6,6 +6,8 @@ A simple and clean Sign in UI built using React Native and Expo.
 
 ## Screenshot
 
-![App Screenshot](./screenshot/final.png)
+![App Screenshot](./screenshot/signin.png)
+![App Screenshot](./screenshot/signup.png)
+![App Screenshot](./screenshot/forgotpassword.png)
 
 ---
